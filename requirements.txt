@@ -1,0 +1,3 @@
+discord.py==2.7.1
+# Baseline only: the container upgrades yt-dlp itself at start and every 12 h.
+yt-dlp[default,curl-cffi]

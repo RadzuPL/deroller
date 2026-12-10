@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>deroller</Name>
+  <Repository>ghcr.io/radzupl/deroller:latest</Repository>
+  <Registry>https://github.com/RadzuPL/deroller/pkgs/container/deroller</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/RadzuPL/deroller/issues</Support>
+  <Project>https://github.com/RadzuPL/deroller</Project>
+  <Overview>Discord bot that watches every channel it can see for TikTok, Instagram, Facebook and YouTube Shorts links, downloads the video with yt-dlp and replies under the message with the file. Uses reactions (hourglass while working, cross on error). yt-dlp updates itself at start and every 12 hours.</Overview>
+  <Category>Tools: MediaApp:Video</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/RadzuPL/deroller/main/unraid/deroller.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/RadzuPL/deroller/main/unraid/icon.png</Icon>
+  <ExtraParams>--init</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>A Discord bot token with Message Content Intent enabled. See the README.</Requires>
+  <Config Name="Discord bot token" Target="DISCORD_TOKEN" Default="" Mode="" Description="Token of the bot (Developer Portal, Bot, Reset Token). Can be the token of a bot you already run." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Config / cookies" Target="/config" Default="/mnt/user/appdata/deroller" Mode="ro" Description="Optional cookies.txt (Netscape format) for Instagram/Facebook. Mounted read-only." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/deroller</Config>
+  <Config Name="Platforms" Target="PLATFORMS" Default="tiktok,instagram,facebook,youtube" Mode="" Description="Comma separated. Available: tiktok, instagram, facebook, youtube (Shorts), x, reddit." Type="Variable" Display="always" Required="false" Mask="false">tiktok,instagram,facebook,youtube</Config>
+  <Config Name="Hide original link preview" Target="SUPPRESS_EMBEDS" Default="false" Mode="" Description="true = remove the embed of the original message after posting the video. Needs Manage Messages permission." Type="Variable" Display="always" Required="false" Mask="false">false</Config>
+  <Config Name="yt-dlp auto update" Target="YTDLP_AUTO_UPDATE" Default="true" Mode="" Description="Update yt-dlp at container start and periodically. false = keep the version baked into the image." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="yt-dlp channel" Target="YTDLP_CHANNEL" Default="nightly" Mode="" Description="nightly (recommended by yt-dlp, fastest extractor fixes) or stable." Type="Variable" Display="advanced" Required="false" Mask="false">nightly</Config>
+  <Config Name="yt-dlp update interval (h)" Target="YTDLP_UPDATE_INTERVAL_HOURS" Default="12" Mode="" Description="How often to check for a new yt-dlp while running. 0 = only at start." Type="Variable" Display="advanced" Required="false" Mask="false">12</Config>
+  <Config Name="Upload limit (MB)" Target="UPLOAD_LIMIT_MB" Default="20" Mode="" Description="Assumed limit on non-boosted servers. Boosted servers use their own higher limit. If Discord rejects a file the bot falls back to 10 MB for that server." Type="Variable" Display="advanced" Required="false" Mask="false">20</Config>
+  <Config Name="Max video length (s)" Target="MAX_DURATION" Default="600" Mode="" Description="Longer videos are skipped (cross reaction). 0 = no limit." Type="Variable" Display="advanced" Required="false" Mask="false">600</Config>
+  <Config Name="Parallel downloads" Target="MAX_CONCURRENT_DOWNLOADS" Default="2" Mode="" Description="Downloads/compressions running at the same time; the rest wait in a queue." Type="Variable" Display="advanced" Required="false" Mask="false">2</Config>
+  <Config Name="Max links per message" Target="MAX_LINKS_PER_MESSAGE" Default="3" Mode="" Description="Only the first N links of a message are handled." Type="Variable" Display="advanced" Required="false" Mask="false">3</Config>
+  <Config Name="Ignored channels" Target="IGNORED_CHANNELS" Default="" Mode="" Description="Comma separated channel/category IDs where the bot stays quiet. Empty = everywhere." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Allowed servers" Target="ALLOWED_GUILDS" Default="" Mode="" Description="Comma separated server IDs. Empty = every server the bot is in." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Direct messages" Target="PROCESS_DMS" Default="true" Mode="" Description="Also handle links sent to the bot in DMs." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="Extra yt-dlp args" Target="YTDLP_EXTRA_ARGS" Default="" Mode="" Description="Appended to every yt-dlp call, e.g. --impersonate chrome" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Log level" Target="LOG_LEVEL" Default="INFO" Mode="" Description="DEBUG, INFO, WARNING" Type="Variable" Display="advanced" Required="false" Mask="false">INFO</Config>
+</Container>
