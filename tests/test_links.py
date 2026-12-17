@@ -78,3 +78,16 @@ def test_trailing_punctuation_and_dedupe():
 def test_facebook_keeps_query_in_key():
     (link,) = find_links("https://www.facebook.com/watch/?v=42", ALL)
     assert link.key.endswith("v=42")
+
+
+@pytest.mark.parametrize(
+    "url,platform",
+    [
+        ("https://www.instagram.com/share/HxfuW27Mv", "instagram"),
+        ("https://www.instagram.com/share/reel/BAxyz123", "instagram"),
+        ("https://instagram.com/share/p/BAxyz123/", "instagram"),
+        ("https://www.facebook.com/share/p/1AbCdEf2Gh/", "facebook"),
+    ],
+)
+def test_detects_share_links(url, platform):
+    assert [l.platform for l in find_links(url, ALL)] == [platform]

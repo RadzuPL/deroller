@@ -13,6 +13,7 @@ import discord
 from .config import MIB, Config
 from .links import Link, find_links
 from .media import Downloader, MediaError
+from .resolve import resolve
 from .updater import update_ytdlp, ytdlp_version
 
 log = logging.getLogger(__name__)
@@ -169,6 +170,7 @@ class Deroller(discord.Client):
 
     async def _deliver(self, message: discord.Message, link: Link) -> None:
         limit = self.limit_for(message)
+        link = await resolve(link, self.cfg.platforms)
         async with self.gate.download():
             path = await self.downloader.fetch(link.url, link.key, limit)
         try:
