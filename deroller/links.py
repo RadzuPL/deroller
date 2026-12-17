@@ -17,13 +17,17 @@ PLATFORMS: dict[str, tuple[re.Pattern[str], bool]] = {
         True,
     ),
     "instagram": (
-        re.compile(r"^(?:www\.)?instagram\.com/(?:[\w.]+/)?(?:reels?|p|tv)/[\w-]+", re.I),
+        re.compile(
+            r"^(?:(?:www|m)\.)?instagram\.com/(?:[\w.]+/)?(?:reels?|p|tv)/[\w-]+"
+            r"|^(?:(?:www|m)\.)?instagram\.com/share/(?:(?:reels?|p)/)?[\w-]+",
+            re.I,
+        ),
         True,
     ),
     "facebook": (
         re.compile(
             r"^(?:(?:www|m|web)\.)?facebook\.com/"
-            r"(?:reel/\d+|share/[rv]/\w+|watch/?\?(?:.*&)?v=\d+|[\w.-]+/videos/|video\.php\?)"
+            r"(?:reel/\d+|share/[rvp]/\w+|watch/?\?(?:.*&)?v=\d+|[\w.-]+/videos/|video\.php\?)"
             r"|^fb\.watch/\w+",
             re.I,
         ),

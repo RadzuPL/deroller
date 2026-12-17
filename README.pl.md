@@ -13,6 +13,7 @@ Bot na Discord, który czyta wiadomości na każdym kanale, do którego ma dost�
 | Link do rolki | dodaje reakcję ⏳, pobiera film, odpowiada plikiem (cicho, bez pingowania autora), zdejmuje ⏳ |
 | Błąd pobierania, film za długi, nie da się zmieścić w limicie | zdejmuje ⏳ i dodaje ❌ (powód jest w logach kontenera) |
 | Post bez filmu (np. zdjęcie na IG, tweet bez wideo) | zdejmuje ⏳ i nic więcej nie robi |
+| Link do udostępniania (`instagram.com/share/…`, `facebook.com/share/…`, `fb.watch`) | bot najpierw rozwija przekierowanie do właściwej rolki, potem pobiera |
 | Link w spoilerze `\|\|link\|\|` | film też idzie jako spoiler |
 | Link w nawiasach `<link>` | ignorowany, bo autor celowo wyłączył podgląd |
 | Wiadomości botów i webhooków | ignorowane |

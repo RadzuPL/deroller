@@ -13,6 +13,7 @@ A Discord bot that reads messages in every channel it can see. When it spots a T
 | Video link | adds ⏳, downloads, replies with the file (silent, no ping), removes ⏳ |
 | Download failed, video too long, cannot fit the size limit | removes ⏳ and adds ❌ (the reason is in the container log) |
 | Post without a video (e.g. an Instagram photo, a text-only tweet) | removes ⏳ and does nothing else |
+| Share link (`instagram.com/share/…`, `facebook.com/share/…`, `fb.watch`) | the bot first follows the redirect to the actual reel, then downloads it |
 | Link inside a spoiler `\|\|link\|\|` | the video is sent as a spoiler too |
 | Link in angle brackets `<link>` | ignored: the author deliberately disabled the preview |
 | Messages from bots and webhooks | ignored |
