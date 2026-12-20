@@ -132,3 +132,18 @@ def test_boosted_guild_uses_its_limit(tmp_path):
     msg = make_message("x", tier=3)
     msg.guild.filesize_limit = 100 * 1024 * 1024
     assert bot.limit_for(msg) == 100 * 1024 * 1024
+
+
+def test_suppress_without_permission_still_delivers(tmp_path, caplog):
+    bot = make_bot(tmp_path, suppress_embeds=True)
+    video = tmp_path / "v.mp4"
+    video.write_bytes(b"0")
+    bot.downloader.fetch = AsyncMock(return_value=video)
+    msg = make_message("https://www.tiktok.com/@a/video/1")
+    resp = SimpleNamespace(status=403, reason="Forbidden")
+    msg.edit = AsyncMock(side_effect=discord.Forbidden(resp, "Missing Permissions"))
+    with caplog.at_level("WARNING"):
+        run(bot.handle(msg, find_links(msg.content, bot.cfg.platforms)[0]))
+    msg.reply.assert_awaited_once()
+    assert "Manage Messages" in caplog.text
+    assert EMOJI_ERROR not in [c.args[0] for c in msg.add_reaction.await_args_list]
