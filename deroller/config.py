@@ -69,7 +69,7 @@ class Config:
             raise SystemExit("DISCORD_TOKEN is not set")
         return cls(
             token=token,
-            platforms=_list("PLATFORMS", "tiktok,instagram,facebook,youtube"),
+            platforms=_list("PLATFORMS", "tiktok,instagram,facebook"),
             max_concurrent=max(1, _int("MAX_CONCURRENT_DOWNLOADS", 2)),
             max_links_per_message=max(1, _int("MAX_LINKS_PER_MESSAGE", 3)),
             max_duration=_int("MAX_DURATION", 600),

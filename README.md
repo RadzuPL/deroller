@@ -86,7 +86,7 @@ Then go to **Docker → Add Container**, pick **deroller** under **Template**, p
 
 ```
 INFO    deroller.updater: yt-dlp updated 2026.12.06 -> 2026.12.09.232724
-INFO    deroller: platforms: tiktok, instagram, facebook, youtube
+INFO    deroller: platforms: tiktok, instagram, facebook
 INFO    deroller.bot: logged in as MyBot#1234 (123...), 3 servers, yt-dlp 2026.12.09.232724
 ```
 
@@ -118,7 +118,7 @@ services:
 | Variable | Default | Description |
 |---|---|---|
 | `DISCORD_TOKEN` | *(required)* | bot token |
-| `PLATFORMS` | `tiktok,instagram,facebook,youtube` | available: `tiktok`, `instagram`, `facebook`, `youtube` (Shorts), `x`, `reddit` |
+| `PLATFORMS` | `tiktok,instagram,facebook` | available: `tiktok`, `instagram`, `facebook`, `youtube` (Shorts, off by default because Discord already embeds them as a playable video), `x`, `reddit` |
 | `SUPPRESS_EMBEDS` | `false` | `true` removes the original message's preview after posting the video (needs Manage Messages) |
 | `UPLOAD_LIMIT_MB` | `20` | assumed limit on non-boosted servers |
 | `MAX_DURATION` | `600` | max video length in seconds, `0` means no limit |

@@ -152,8 +152,12 @@ class Deroller(discord.Client):
         try:
             await self._deliver(message, link)
             if self.cfg.suppress_embeds and message.guild is not None:
-                with contextlib.suppress(discord.HTTPException):
+                try:
                     await message.edit(suppress=True)
+                except discord.Forbidden:
+                    log.warning("%s: cannot hide the original preview, the bot needs Manage Messages here", where)
+                except discord.HTTPException as exc:
+                    log.warning("%s: hiding the original preview failed: %s", where, exc)
         except MediaError as exc:
             failed = not exc.silent
             log.log(logging.INFO if exc.silent else logging.WARNING,
